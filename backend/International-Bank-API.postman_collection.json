@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "International Bank API",
+    "description": "Complete API testing for International Payment System with MongoDB and SSL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:5004/api/health",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "health"]
+        },
+        "description": "Check if API is running and MongoDB is connected"
+      }
+    },
+    {
+      "name": "Customer Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"John Smith\",\n  \"idNumber\": \"1234567890123\",\n  \"accountNumber\": \"ABC123456\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5004/api/customers/register",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "customers", "register"]
+        },
+        "description": "Register a new customer with secure password hashing"
+      }
+    },
+    {
+      "name": "Customer Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"John Smith\",\n  \"accountNumber\": \"ABC123456\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5004/api/customers/login",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "customers", "login"]
+        },
+        "description": "Login customer and get authentication token"
+      }
+    },
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"amount\": \"1000.00\",\n  \"currency\": \"USD\",\n  \"recipientName\": \"Jane Doe\",\n  \"recipientAccount\": \"987654321\",\n  \"swiftCode\": \"DEUTDEFF\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5004/api/payments/create",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "payments", "create"]
+        },
+        "description": "Create a new international payment transaction"
+      }
+    },
+    {
+      "name": "Get Payment History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:5004/api/payments/history/{{customerId}}",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "payments", "history", "{{customerId}}"]
+        },
+        "description": "Get payment history for a specific customer"
+      }
+    },
+    {
+      "name": "Test Invalid Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Jo\",\n  \"idNumber\": \"123\",\n  \"accountNumber\": \"ABC\",\n  \"password\": \"weak\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5004/api/customers/register",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "customers", "register"]
+        },
+        "description": "Test input validation with invalid data"
+      }
+    },
+    {
+      "name": "Test SWIFT Code Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"amount\": \"500.00\",\n  \"currency\": \"EUR\",\n  \"recipientName\": \"Bob Johnson\",\n  \"recipientAccount\": \"123456789\",\n  \"swiftCode\": \"INVALID\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5004/api/payments/create",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5004",
+          "path": ["api", "payments", "create"]
+        },
+        "description": "Test SWIFT code validation with invalid code"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "customerId",
+      "value": "REPLACE_WITH_ACTUAL_CUSTOMER_ID",
+      "description": "Customer ID from registration response"
+    }
+  ]
+}

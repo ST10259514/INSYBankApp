@@ -1,0 +1,35 @@
+{
+  "name": "international-bank-api",
+  "version": "1.0.0",
+  "description": "Secure International Payment System with MongoDB and SSL",
+  "main": "mongodb-server.js",
+  "scripts": {
+    "start": "node mongodb-atlas.js",
+    "dev": "nodemon mongodb-atlas.js",
+    "ssl": "node https-server.js",
+    "generate-certs": "node generate-ssl-certs.js",
+    "https": "node https-server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-brute": "^1.0.1",
+    "express-rate-limit": "^6.10.0",
+    "helmet": "^7.0.0",
+    "mongoose": "^7.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "banking",
+    "payments",
+    "ssl",
+    "mongodb",
+    "security",
+    "international"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
